@@ -3,16 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>RADAR 2.0</title>
 
+<!-- LEAFLET CSS -->
 <link rel="stylesheet"
-href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx"d___.YzJlOmVkdXZkOmM6bzo4M2NhNjQ4M2EzZDMwZTdlMjRmMWMxZjdiODE2NjYyMzo3OjM3YTE6NjZmZDcyOWE4MDU3ZDVjN2YwNWEyZWQ0ZDgzYmJlZGQxYzg2NmMzNWI2Mzg2NzhmZmI5ZjliZTMwYmUwOTAzNjpwOlQ6VA>
+href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx"d___.YzJlOmVkdXZkOmM6bzphMDNhNzZhNjMzMGJhNmEwNTRiMjgxN2RjOTQ3NDY5ODo3OjFmNTI6MTVkMmY5M2E0NzNiYzBjNjQwNDA3MzJkNGM3ZjJmY2I3YzYwODhjYTM0N2VmZGU4MWNkNDFmYzY5MWNiNmIwZTpwOlQ6VA>
 
 <style>
 * { box-sizing: border-box; }
 
-body {
+html, body {
   margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
   background: #07111f;
   color: white;
   font-family: Arial, sans-serif;
@@ -31,8 +36,9 @@ header {
 header span { color: #20aaff; }
 
 #map {
-  height: calc(100vh - 65px);
   width: 100%;
+  height: calc(100% - 65px);
+  background: #dce8ed;
 }
 
 .status {
@@ -155,6 +161,7 @@ header span { color: #20aaff; }
     <div class="demo">● VOL FICTIF — DEMO</div>
     <h2 id="callsign">FLIGHT</h2>
     <p id="airline"></p>
+
     <div class="info-grid">
       <div><small>APPAREIL</small><strong id="type"></strong></div>
       <div><small>IMMATRICULATION</small><strong id="registration"></strong></div>
@@ -168,99 +175,62 @@ header span { color: #20aaff; }
   </div>
 </div>
 
-<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzo4M2NhNjQ4M2EzZDMwZTdlMjRmMWMxZjdiODE2NjYyMzo3Ojc5NWQ6MmEzZmE5YmU0NmI2NTkyMmI2ZWM4ODg3ZTdlMWVjOTFhNTFmNzdmOWIwYTY2NTc3MDBlN2E1MTk4NWJjNDIwNzpwOlQ6VA"></script>
+<!-- LEAFLET JAVASCRIPT -->
+<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzphMDNhNzZhNjMzMGJhNmEwNTRiMjgxN2RjOTQ3NDY5ODo3OjBhYTM6NmE5YjhmZjAwNzkyNjcwZTg0MTI2YzMyYTdhMWU4NDFjMzIwNjNiMDYyM2Q2OGQzZDhiMTAwZTE4NzM1NzliODpwOlQ6VA"></script>
 
 <script>
 const map = L.map('map').setView([48, 10], 4);
 
-L.tileLayer('https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzo4M2NhNjQ4M2EzZDMwZTdlMjRmMWMxZjdiODE2NjYyMzo3OmNlNjU6YjU0YTQxODBiNmRjZTczYzJkZWM2ZTBhNGRhYjYzMTk1NmM3YTJkYjhlM2M5ZjRhNmZiMDc4N2U0MjJiMDQxNTpwOlQ6VA/{x}/{y}.png', {
+L.tileLayer('https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzphMDNhNzZhNjMzMGJhNmEwNTRiMjgxN2RjOTQ3NDY5ODo3OjYwZWI6NzM1ZDA3MWFmZDU4OWVlZjA3ZTQ0ZjRmMjU1YmEyNmEwMzNmZGZmOTQ2NDE1Mjc1ZDIwYWQ5MmFlYWZmZTJmYjpwOlQ6VA/{x}/{y}.png', {
   attribution: '&copy; OpenStreetMap',
   maxZoom: 19
 }).addTo(map);
 
-// PHOTO ILLUSTRATIVE
 const aircraftPhoto =
-'https://protect.checkpoint.com/v2/r02/___https://images.unsplash.com/umtyt-698*~*9c6b*~*/887-af*~*6f65chh5/?B=c55___.YzJlOmVkdXZkOmM6bzo4M2NhNjQ4M2EzZDMwZTdlMjRmMWMxZjdiODE2NjYyMzo3OjBlNmM6MjQzZjY2MTY4YmRhOTAxZDJjMDdmYWE3YmNlOWFiM2ZiZjAxOTYzOTFmMTA4MzkyMTZkYWUyZTM0MmRiODNjYzpwOlQ6VA';
+'https://protect.checkpoint.com/v2/r02/___https://images.unsplash.com/umtyt-698*~*9c6b*~*/887-af*~*6f65chh5/?B=c55___.YzJlOmVkdXZkOmM6bzphMDNhNzZhNjMzMGJhNmEwNTRiMjgxN2RjOTQ3NDY5ODo3OjliZmU6MDc1ZTg3OTgwZmZiNjdjYTMwN2Y5NTdiZDFlMDk0MjQwMDVhYTY3NjBmNTdkMDYwZTNhNTlkNDc5NTAxZGY3YTpwOlQ6VA';
 
-// AVIONS ENTIÈREMENT FICTIFS
 const aircraft = [
 {
-  callsign:'SWR2045',
-  airline:'SWISS',
-  type:'Airbus A320-214',
-  registration:'HB-RAD',
-  altitude:36000,
-  speed:842,
-  origin:'Zurich (LSZH)',
-  destination:'Paris (LFPG)',
-  start:[47.45,8.56],
-  end:[49.00,2.55],
-  heading:285
+callsign:'SWR2045', airline:'SWISS',
+type:'Airbus A320-214', registration:'HB-RAD',
+altitude:36000, speed:842,
+origin:'Zurich (LSZH)', destination:'Paris (LFPG)',
+start:[47.45,8.56], end:[49.00,2.55], heading:285
 },
 {
-  callsign:'UAE128',
-  airline:'Emirates',
-  type:'Airbus A380-800',
-  registration:'A6-RAD',
-  altitude:39000,
-  speed:910,
-  origin:'Dubai (OMDB)',
-  destination:'Londres (EGLL)',
-  start:[25.25,55.36],
-  end:[51.47,-0.45],
-  heading:315
+callsign:'UAE128', airline:'Emirates',
+type:'Airbus A380-800', registration:'A6-RAD',
+altitude:39000, speed:910,
+origin:'Dubai (OMDB)', destination:'Londres (EGLL)',
+start:[25.25,55.36], end:[51.47,-0.45], heading:315
 },
 {
-  callsign:'AFR721',
-  airline:'Air France',
-  type:'Boeing 777-300ER',
-  registration:'F-RADA',
-  altitude:35000,
-  speed:890,
-  origin:'Paris (LFPG)',
-  destination:'New York (KJFK)',
-  start:[49.00,2.55],
-  end:[40.64,-73.78],
-  heading:270
+callsign:'AFR721', airline:'Air France',
+type:'Boeing 777-300ER', registration:'F-RADA',
+altitude:35000, speed:890,
+origin:'Paris (LFPG)', destination:'New York (KJFK)',
+start:[49.00,2.55], end:[40.64,-73.78], heading:270
 },
 {
-  callsign:'QTR810',
-  airline:'Qatar Airways',
-  type:'Boeing 787-9',
-  registration:'A7-RDR',
-  altitude:41000,
-  speed:903,
-  origin:'Doha (OTHH)',
-  destination:'Francfort (EDDF)',
-  start:[25.27,51.61],
-  end:[50.03,8.57],
-  heading:330
+callsign:'QTR810', airline:'Qatar Airways',
+type:'Boeing 787-9', registration:'A7-RDR',
+altitude:41000, speed:903,
+origin:'Doha (OTHH)', destination:'Francfort (EDDF)',
+start:[25.27,51.61], end:[50.03,8.57], heading:330
 },
 {
-  callsign:'BAW402',
-  airline:'British Airways',
-  type:'Airbus A350-1000',
-  registration:'G-RDAR',
-  altitude:37000,
-  speed:875,
-  origin:'Londres (EGLL)',
-  destination:'Rome (LIRF)',
-  start:[51.47,-0.45],
-  end:[41.80,12.25],
-  heading:140
+callsign:'BAW402', airline:'British Airways',
+type:'Airbus A350-1000', registration:'G-RDAR',
+altitude:37000, speed:875,
+origin:'Londres (EGLL)', destination:'Rome (LIRF)',
+start:[51.47,-0.45], end:[41.80,12.25], heading:140
 },
 {
-  callsign:'DLH550',
-  airline:'Lufthansa',
-  type:'Airbus A340-300',
-  registration:'D-RDAR',
-  altitude:33000,
-  speed:860,
-  origin:'Francfort (EDDF)',
-  destination:'Madrid (LEMD)',
-  start:[50.03,8.57],
-  end:[40.49,-3.56],
-  heading:210
+callsign:'DLH550', airline:'Lufthansa',
+type:'Airbus A340-300', registration:'D-RDAR',
+altitude:33000, speed:860,
+origin:'Francfort (EDDF)', destination:'Madrid (LEMD)',
+start:[50.03,8.57], end:[40.49,-3.56], heading:210
 }
 ];
 
@@ -268,17 +238,16 @@ const markers = [];
 
 function makeIcon(heading) {
 return L.divIcon({
-  className:'',
-  html:`<div class="plane-symbol"
-  style="transform:rotate(${heading}deg)">✈</div>`,
-  iconSize:[32,32],
-  iconAnchor:[16,16]
+className:'',
+html:`<div class="plane-symbol"
+style="transform:rotate(${heading}deg)">✈</div>`,
+iconSize:[32,32],
+iconAnchor:[16,16]
 });
 }
 
 function showDetails(plane) {
 document.getElementById('details').style.display='block';
-
 document.getElementById('photo').src=aircraftPhoto;
 document.getElementById('callsign').textContent=plane.callsign;
 document.getElementById('airline').textContent=plane.airline;
@@ -295,49 +264,41 @@ document.getElementById('close').onclick=()=>{
 document.getElementById('details').style.display='none';
 };
 
-// CRÉATION DES AVIONS
-aircraft.forEach((plane,index)=>{
-
+aircraft.forEach((plane)=>{
 plane.progress=0;
 
 const marker=L.marker(plane.start,{
-  icon:makeIcon(plane.heading)
+icon:makeIcon(plane.heading)
 }).addTo(map);
 
-marker.bindTooltip(
-  plane.callsign+' • '+plane.airline
-);
+marker.bindTooltip(plane.callsign+' • '+plane.airline);
 
 marker.on('click',()=>{
-  showDetails(plane);
+showDetails(plane);
 });
 
 markers.push(marker);
 });
 
-// DÉPLACEMENT SIMULÉ
 setInterval(()=>{
-
 aircraft.forEach((plane,index)=>{
+plane.progress+=0.00012;
 
-  plane.progress+=0.00012;
+if(plane.progress>=1) plane.progress=0;
 
-  if(plane.progress>=1){
-   plane.progress=0;
-  }
+const lat=plane.start[0]+
+(plane.end[0]-plane.start[0])*plane.progress;
 
-  const lat=plane.start[0]+
-   (plane.end[0]-plane.start[0])*plane.progress;
+const lng=plane.start[1]+
+(plane.end[1]-plane.start[1])*plane.progress;
 
-  const lng=plane.start[1]+
-   (plane.end[1]-plane.start[1])*plane.progress;
-
-  markers[index].setLatLng([lat,lng]);
-
+markers[index].setLatLng([lat,lng]);
 });
-
 },2000);
 
+// Actualiser la taille de la carte
+setTimeout(()=>map.invalidateSize(),500);
 </script>
+
 </body>
 </html>
