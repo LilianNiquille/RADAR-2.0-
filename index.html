@@ -3,142 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>RADAR 2.0</title>
 
-<!-- LEAFLET CSS -->
+<!-- LEAFLET CSS : CDN JSDELIVR -->
 <link rel="stylesheet"
-href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx"d___.YzJlOmVkdXZkOmM6bzphMDNhNzZhNjMzMGJhNmEwNTRiMjgxN2RjOTQ3NDY5ODo3OjFmNTI6MTVkMmY5M2E0NzNiYzBjNjQwNDA3MzJkNGM3ZjJmY2I3YzYwODhjYTM0N2VmZGU4MWNkNDFmYzY5MWNiNmIwZTpwOlQ6VA>
+href="https://protect.checkpoint.com/v2/r02/___https://cdn.jsdelivr.net/surdqjfkqjy@6.c.9dinxydqjfkqjy.hxx"d___.YzJlOmVkdXZkOmM6bzo0YTcyOGI3YmZjNDk5MmM5YTkxMGZjMGVlZGYxODI2MTo3OmIzNDM6MjU5MjZhYTgxN2Q0NGRjMTgxODE0YjRmN2M2YWQwNThhMzFmNWFjNmZjNDViZmQ4Yzg1N2E3ZDJkOTIzZWQ2MDpwOlQ6VA>
 
 <style>
 * { box-sizing: border-box; }
 
 html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  background: #07111f;
-  color: white;
-  font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+background: #07111f;
+color: white;
+font-family: Arial, sans-serif;
 }
 
 header {
-  height: 65px;
-  padding: 20px;
-  background: #101e30;
-  border-bottom: 1px solid #1c3653;
-  font-size: 21px;
-  font-weight: bold;
-  letter-spacing: 2px;
+height: 65px;
+padding: 20px;
+background: #101e30;
+border-bottom: 1px solid #1c3653;
+font-size: 21px;
+font-weight: bold;
+letter-spacing: 2px;
 }
 
 header span { color: #20aaff; }
 
 #map {
-  width: 100%;
-  height: calc(100% - 65px);
-  background: #dce8ed;
+width: 100%;
+height: calc(100% - 65px);
+background: #dce8ed;
 }
 
 .status {
-  position: absolute;
-  z-index: 1000;
-  top: 78px;
-  left: 12px;
-  background: #101e30;
-  border: 1px solid #20aaff;
-  padding: 10px 13px;
-  border-radius: 8px;
-  font-size: 12px;
+position: absolute;
+z-index: 1000;
+top: 78px;
+left: 12px;
+background: #101e30;
+border: 1px solid #20aaff;
+padding: 10px 13px;
+border-radius: 8px;
+font-size: 12px;
 }
 
 .status strong { color: #36df91; }
 
 .plane-symbol {
-  color: #39c6ff;
-  font-size: 27px;
-  text-shadow: 0 0 8px #008cff;
-  text-align: center;
-  width: 32px;
+color: #39c6ff;
+font-size: 27px;
+text-shadow: 0 0 8px #008cff;
+text-align: center;
+width: 32px;
 }
 
 #details {
-  display: none;
-  position: absolute;
-  z-index: 2000;
-  right: 12px;
-  top: 85px;
-  width: 310px;
-  max-width: calc(100% - 24px);
-  background: #101e30;
-  border: 1px solid #287db9;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 5px 25px #0009;
+display: none;
+position: absolute;
+z-index: 2000;
+right: 12px;
+top: 85px;
+width: 310px;
+max-width: calc(100% - 24px);
+background: #101e30;
+border: 1px solid #287db9;
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 5px 25px #0009;
 }
 
 #details img {
-  width: 100%;
-  height: 155px;
-  object-fit: cover;
+width: 100%;
+height: 155px;
+object-fit: cover;
 }
 
 .info { padding: 15px; }
 
 .info h2 {
-  margin: 0 0 8px;
-  font-size: 20px;
+margin: 0 0 8px;
+font-size: 20px;
 }
 
 .demo {
-  color: #ffcb65;
-  font-size: 11px;
-  font-weight: bold;
+color: #ffcb65;
+font-size: 11px;
+font-weight: bold;
 }
 
 .info-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-  margin-top: 18px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 13px;
+margin-top: 18px;
 }
 
 .info-grid div {
-  background: #192d44;
-  padding: 9px;
-  border-radius: 7px;
+background: #192d44;
+padding: 9px;
+border-radius: 7px;
 }
 
 .info-grid small {
-  display: block;
-  color: #91a9c2;
-  margin-bottom: 5px;
+display: block;
+color: #91a9c2;
+margin-bottom: 5px;
 }
 
 .info-grid strong { font-size: 14px; }
 
 #close {
-  float: right;
-  background: #263c55;
-  color: white;
-  border: 0;
-  border-radius: 6px;
-  padding: 7px 11px;
-  cursor: pointer;
+float: right;
+background: #263c55;
+color: white;
+border: 0;
+border-radius: 6px;
+padding: 7px 11px;
+cursor: pointer;
 }
 
 @media(max-width:600px) {
-  #details {
-    top: auto;
-    bottom: 15px;
-    left: 12px;
-    right: 12px;
-    width: auto;
-    max-width: none;
-  }
+#details {
+   top: auto;
+   bottom: 15px;
+   left: 12px;
+   right: 12px;
+   width: auto;
+   max-width: none;
+}
 
-  #details img { height: 115px; }
+#details img { height: 115px; }
 }
 </style>
 </head>
@@ -150,44 +149,45 @@ header span { color: #20aaff; }
 <div id="map"></div>
 
 <div class="status">
-  <strong>● SYSTEM ONLINE</strong><br>
-  MODE SIMULATION — <span id="count">6</span> AVIONS
+<strong>● SYSTEM ONLINE</strong><br>
+MODE SIMULATION — <span id="count">6</span> AVIONS
 </div>
 
 <div id="details">
-  <img id="photo" src="" alt="Photo illustrative d'un avion">
-  <div class="info">
-    <button id="close">FERMER ✕</button>
-    <div class="demo">● VOL FICTIF — DEMO</div>
-    <h2 id="callsign">FLIGHT</h2>
-    <p id="airline"></p>
+<img id="photo" src="" alt="Photo illustrative d'un avion">
 
-    <div class="info-grid">
-      <div><small>APPAREIL</small><strong id="type"></strong></div>
-      <div><small>IMMATRICULATION</small><strong id="registration"></strong></div>
-      <div><small>ALTITUDE</small><strong id="altitude"></strong></div>
-      <div><small>VITESSE</small><strong id="speed"></strong></div>
-      <div><small>DÉPART</small><strong id="origin"></strong></div>
-      <div><small>DESTINATION</small><strong id="destination"></strong></div>
-      <div><small>CAP</small><strong id="heading"></strong></div>
-      <div><small>STATUT</small><strong>EN VOL</strong></div>
-    </div>
-  </div>
+<div class="info">
+   <button id="close">FERMER ✕</button>
+   <div class="demo">● VOL FICTIF — DEMO</div>
+   <h2 id="callsign">FLIGHT</h2>
+   <p id="airline"></p>
+
+   <div class="info-grid">
+     <div><small>APPAREIL</small><strong id="type"></strong></div>
+     <div><small>IMMATRICULATION</small><strong id="registration"></strong></div>
+     <div><small>ALTITUDE</small><strong id="altitude"></strong></div>
+     <div><small>VITESSE</small><strong id="speed"></strong></div>
+     <div><small>DÉPART</small><strong id="origin"></strong></div>
+     <div><small>DESTINATION</small><strong id="destination"></strong></div>
+     <div><small>CAP</small><strong id="heading"></strong></div>
+     <div><small>STATUT</small><strong>EN VOL</strong></div>
+   </div>
+</div>
 </div>
 
-<!-- LEAFLET JAVASCRIPT -->
-<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzphMDNhNzZhNjMzMGJhNmEwNTRiMjgxN2RjOTQ3NDY5ODo3OjBhYTM6NmE5YjhmZjAwNzkyNjcwZTg0MTI2YzMyYTdhMWU4NDFjMzIwNjNiMDYyM2Q2OGQzZDhiMTAwZTE4NzM1NzliODpwOlQ6VA"></script>
+<!-- LEAFLET JAVASCRIPT : CDN JSDELIVR -->
+<script src="https://protect.checkpoint.com/v2/r02/___https://cdn.jsdelivr.net/surdqjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzo0YTcyOGI3YmZjNDk5MmM5YTkxMGZjMGVlZGYxODI2MTo3OmRhMDI6NTcyYmIyMjkxZmM4NTBhNmFhMGUwOWMzZjQ3N2MyZGUzYTNmOGI1NGY2NzUyM2MxMjA1MzhjZDE1NjdjNmY0YTpwOlQ6VA"></script>
 
 <script>
 const map = L.map('map').setView([48, 10], 4);
 
-L.tileLayer('https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzphMDNhNzZhNjMzMGJhNmEwNTRiMjgxN2RjOTQ3NDY5ODo3OjYwZWI6NzM1ZDA3MWFmZDU4OWVlZjA3ZTQ0ZjRmMjU1YmEyNmEwMzNmZGZmOTQ2NDE1Mjc1ZDIwYWQ5MmFlYWZmZTJmYjpwOlQ6VA/{x}/{y}.png', {
-  attribution: '&copy; OpenStreetMap',
-  maxZoom: 19
+L.tileLayer('https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzo0YTcyOGI3YmZjNDk5MmM5YTkxMGZjMGVlZGYxODI2MTo3OjIwNzc6OTkyZjBjNjE0NWNkMWJlM2QxZWVjYjNkYTBjNGI4NjFiNzliYTIzNDBjMWUzMWJkNzBjZmMyYWNmYmY2NzY4YjpwOlQ6VA/{x}/{y}.png', {
+attribution: '&copy; OpenStreetMap',
+maxZoom: 19
 }).addTo(map);
 
 const aircraftPhoto =
-'https://protect.checkpoint.com/v2/r02/___https://images.unsplash.com/umtyt-698*~*9c6b*~*/887-af*~*6f65chh5/?B=c55___.YzJlOmVkdXZkOmM6bzphMDNhNzZhNjMzMGJhNmEwNTRiMjgxN2RjOTQ3NDY5ODo3OjliZmU6MDc1ZTg3OTgwZmZiNjdjYTMwN2Y5NTdiZDFlMDk0MjQwMDVhYTY3NjBmNTdkMDYwZTNhNTlkNDc5NTAxZGY3YTpwOlQ6VA';
+'https://protect.checkpoint.com/v2/r02/___https://images.unsplash.com/umtyt-698*~*9c6b*~*/887-af*~*6f65chh5/?B=c55___.YzJlOmVkdXZkOmM6bzo0YTcyOGI3YmZjNDk5MmM5YTkxMGZjMGVlZGYxODI2MTo3OjBhYzM6YmM3NzNhZmY2NDBlYzRiMTAyOTgwNzFkY2UyYTkyZTdjMWE2OWUwZDJiMDFhNGM1OWFlMDNiZTFkZDlhZGIxZDpwOlQ6VA';
 
 const aircraft = [
 {
@@ -238,11 +238,11 @@ const markers = [];
 
 function makeIcon(heading) {
 return L.divIcon({
-className:'',
-html:`<div class="plane-symbol"
-style="transform:rotate(${heading}deg)">✈</div>`,
-iconSize:[32,32],
-iconAnchor:[16,16]
+   className:'',
+   html:`<div class="plane-symbol"
+   style="transform:rotate(${heading}deg)">✈</div>`,
+   iconSize:[32,32],
+   iconAnchor:[16,16]
 });
 }
 
@@ -268,13 +268,13 @@ aircraft.forEach((plane)=>{
 plane.progress=0;
 
 const marker=L.marker(plane.start,{
-icon:makeIcon(plane.heading)
+   icon:makeIcon(plane.heading)
 }).addTo(map);
 
 marker.bindTooltip(plane.callsign+' • '+plane.airline);
 
 marker.on('click',()=>{
-showDetails(plane);
+   showDetails(plane);
 });
 
 markers.push(marker);
@@ -282,21 +282,20 @@ markers.push(marker);
 
 setInterval(()=>{
 aircraft.forEach((plane,index)=>{
-plane.progress+=0.00012;
+   plane.progress+=0.00012;
 
-if(plane.progress>=1) plane.progress=0;
+   if(plane.progress>=1) plane.progress=0;
 
-const lat=plane.start[0]+
-(plane.end[0]-plane.start[0])*plane.progress;
+   const lat=plane.start[0]+
+   (plane.end[0]-plane.start[0])*plane.progress;
 
-const lng=plane.start[1]+
-(plane.end[1]-plane.start[1])*plane.progress;
+   const lng=plane.start[1]+
+   (plane.end[1]-plane.start[1])*plane.progress;
 
-markers[index].setLatLng([lat,lng]);
+   markers[index].setLatLng([lat,lng]);
 });
 },2000);
 
-// Actualiser la taille de la carte
 setTimeout(()=>map.invalidateSize(),500);
 </script>
 
