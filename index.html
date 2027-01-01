@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>RADAR 2.0</title>
 
 <link rel="stylesheet"
-href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx___.YzJlOmVkdXZkOmM6bzo1YjU3MWYxZjE2MjUzNGMzMmQxYjBhZDY0N2M1MmFiNjo3OmYwNWU6YjE0MDA4MzM4Zjk3ZmQxODJkY2UwZmQwOTczY2ZkNGZkMWI1Y2FkNTc4OWIxNTAyNzY2NmY0OWE5ZmM3NzMyMDpwOlQ6VA">
+href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/rfuqngwj-lq@*~*.78.6dinxydrfuqngwj-lq.hxx___.YzJlOmVkdXZkOmM6bzoyZWViNDc2MzU2NDhhMmYwNDY4NjBhODMxM2Q3NTkwYjo3OjRjOTk6MDdjNjY5NGUyZDQ3ZjQwZDM4ZjBmYjQ3ZThjYjFkOTA5YWZmZDZmMzhiYzcwZGU2ZDMzZDMyMTE3NjZiMWY2MDpwOlQ6VA">
 
 <style>
 * {
@@ -21,19 +20,22 @@ width: 100%;
 height: 100%;
 overflow: hidden;
 font-family: Arial, sans-serif;
-background: #dce8ed;
+background: #071b2b;
 }
 
 header {
-height: 65px;
+height: 60px;
+width: 100%;
 background: #071b2b;
 color: white;
 display: flex;
 align-items: center;
-padding: 0 20px;
+padding: 0 18px;
 font-size: 25px;
 font-weight: bold;
 letter-spacing: 2px;
+position: relative;
+z-index: 10;
 }
 
 header span {
@@ -41,20 +43,23 @@ color: #39a9ff;
 }
 
 #map {
-width: 100%;
-height: calc(100% - 65px);
+position: absolute;
+top: 60px;
+left: 0;
+right: 0;
+bottom: 0;
 background: #dce8ed;
 }
 
 #status {
 position: absolute;
-top: 77px;
+top: 72px;
 left: 12px;
-z-index: 1000;
-background: #071b2b;
-color: #4be0a0;
+z-index: 5;
 padding: 10px 13px;
 border-radius: 7px;
+background: #071b2b;
+color: #4be0a0;
 font-size: 11px;
 line-height: 1.7;
 pointer-events: none;
@@ -63,14 +68,14 @@ pointer-events: none;
 #error {
 display: none;
 position: absolute;
-z-index: 2000;
-top: 50%;
+z-index: 20;
+top: 45%;
 left: 15px;
 right: 15px;
-padding: 18px;
+padding: 16px;
 background: #071b2b;
 color: white;
-border-radius: 10px;
+border-radius: 9px;
 text-align: center;
 }
 </style>
@@ -78,9 +83,7 @@ text-align: center;
 
 <body>
 
-<header>
-RADAR <span>2.0</span>
-</header>
+<header>RADAR <span>2.0</span></header>
 
 <div id="map"></div>
 
@@ -91,31 +94,48 @@ CARTE INTERACTIVE
 
 <div id="error"></div>
 
-<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzo1YjU3MWYxZjE2MjUzNGMzMmQxYjBhZDY0N2M1MmFiNjo3OjAxMmY6NjI3OTkwOGYzOTU5ZjVkYTQ2YTVmNDMxMTMzZWE0NDI4YjE0NGI1OWZjMjcxY2VmNDc3MDZjODM1NjQ4YWRkOTpwOlQ6VA"></script>
+<script type="module">
+import * as maplibregl from
+'https://protect.checkpoint.com/v2/r02/___https://unpkg.com/rfuqngwj-lq@*~*.78.6dinxydrfuqngwj-lq.rox___.YzJlOmVkdXZkOmM6bzoyZWViNDc2MzU2NDhhMmYwNDY4NjBhODMxM2Q3NTkwYjo3OjNjODQ6ZWM4Y2U4MjY5MTVkMWYwZTJhMjAxODczOWZiYTRkZTg3MWY5YjY2MzE1ZTUwZjRlZjc0NWM5Y2NmMTY3MWVkNDpwOlQ6VA';
 
-<script>
+const errorBox = document.getElementById("error");
+
 function showError(message) {
-const error = document.getElementById("error");
-error.style.display = "block";
-error.textContent = message;
+errorBox.style.display = "block";
+errorBox.textContent = message;
 }
 
-if (typeof L === "undefined") {
-showError("Erreur : impossible de charger la carte.");
+if (!maplibregl.supported()) {
+showError("WebGL n'est pas disponible sur ce navigateur.");
 } else {
+try {
+   const map = new maplibregl.Map({
+     container: "map",
+     style: "https://protect.checkpoint.com/v2/r02/___https://demotiles.maplibre.org/xyDqj.oxts___.YzJlOmVkdXZkOmM6bzoyZWViNDc2MzU2NDhhMmYwNDY4NjBhODMxM2Q3NTkwYjo3OmFlMTg6NjExN2I5ZDA2YmEzYmM5OGZhNzk5NWQ3ZGVmZDZmMjEzODNjMWQ0NWZlZjc5ZWVlMjI2NjIzNDA1OGFjMWFkZDpwOlQ6VA",
+     center: [8.5, 47.5],
+     zoom: 4.5,
+     attributionControl: true
+   });
 
-const map = L.map("map", {
-   zoomControl: true
-}).setView([47.5, 8.5], 5);
+   map.addControl(
+     new maplibregl.NavigationControl(),
+     "bottom-right"
+   );
 
-L.tileLayer("https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzo1YjU3MWYxZjE2MjUzNGMzMmQxYjBhZDY0N2M1MmFiNjo3OjMyMjA6NzFjZTVmOTk5N2Q5MDc2ZmZkMGQ1MTdjMWYyYmNjYmE4ZWU2NjY0MGYzYzljYjc1Y2MxNzA2MzAyZTdlYjA5YTpwOlQ6VA/{x}/{y}.png", {
-   maxZoom: 19,
-   attribution: "© OpenStreetMap"
-}).addTo(map);
+   map.on("load", () => {
+     document.getElementById("status").innerHTML =
+       "SYSTEM ONLINE<br>CARTE CHARGÉE";
+     map.resize();
+   });
 
-setTimeout(() => {
-   map.invalidateSize();
-}, 500);
+   map.on("error", (event) => {
+     console.error(event.error);
+     showError("Erreur de chargement de la carte. Réessaie dans quelques instants.");
+   });
+
+} catch (error) {
+   showError("Erreur : " + error.message);
+}
 }
 </script>
 
