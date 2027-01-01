@@ -1,69 +1,46 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RADAR 2.0</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RADAR 2.0</title>
 
-  <link rel="stylesheet" href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx"d___.YzJlOmVkdXZkOmM6bzo0ZDk3YTdiNzBhNzQ2OTgzYmU2MTI0NTgwNGE1MjliZjo3OjU2YTk6ZjdhMWZkNThlODgyNDhlMGQ5MzllYmRiNmYyOTk4MjUxM2RiNjM3ZWVlNDIyZDU5YzA5YzAyZDRiYTkxY2IzYzpwOlQ6VA>
+<link rel="stylesheet" href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx___.YzJlOmVkdXZkOmM6bzo5MmM3YTgxYjI3YWYyZTM1NDNhN2U3NTczNjA5MDViYjo3OjZmZGQ6OTExOGU5ZGQ2MTNjYWRkNjJiMjg0NjFhZmRlZDhmYmZlNzE4OGQ3YzQ2YWMyZTgwNDU1YWM1ZTA4OWE3ZDI4NzpwOlQ6VA">
 
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #080f1b;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      height: 70px;
-      padding: 0 25px;
-      background: #101c2d;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #263b53;
-    }
-    h1 { letter-spacing: 3px; font-size: 23px; }
-    .status { color: #51e3a1; font-size: 12px; }
-    #map {
-      height: calc(100vh - 110px);
-      width: 100%;
-      background: #101c2d;
-    }
-    footer {
-      height: 40px;
-      display: flex;
-      align-items: center;
-      padding: 0 20px;
-      color: #91a6bf;
-      font-size: 12px;
-    }
-    .leaflet-container { background: #101c2d; }
-  </style>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #07111f;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  height: 65px;
+  padding: 20px;
+  background: #101e30;
+  border-bottom: 1px solid #1c3653;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+header span { color: #20aaff; }
+#map { height: calc(100vh - 65px); width: 100%; }
+</style>
 </head>
 
 <body>
-  <header>
-    <h1>RADAR 2.0</h1>
-    <span class="status">● SYSTEM ONLINE</span>
-  </header>
+<header>RADAR <span>2.0</span> — SYSTEM ONLINE</header>
+<div id="map"></div>
 
-  <div id="map"></div>
+<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzo5MmM3YTgxYjI3YWYyZTM1NDNhN2U3NTczNjA5MDViYjo3OjQ4N2Y6MGZkZmUyNDFmNjYwYjk4YjY4MmU0YWI2NGY0YjViYTMxMjg2Nzg0MmVhNDk2NWExMDA0MjFmY2UyZTQzYWE3MzpwOlQ6VA"></script>
+<script>
+const map = L.map('map').setView([25, 10], 3);
 
-  <footer>
-    RADAR 2.0 — Live Flight Tracking
-  </footer>
-
-  <script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzo0ZDk3YTdiNzBhNzQ2OTgzYmU2MTI0NTgwNGE1MjliZjo3OmZmOGU6NjM5NzgyOWM5MGJiM2NiNDU2NjJkNjRlODZlZDNmYWZhNmYyY2Q2OTM0NDgzYjY0OTU3YTZlOTFkZjg2ZjdhNjpwOlQ6VA"></script>
-
-  <script>
-    const map = L.map('map').setView([25, 10], 3);
-
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      maxZoom: 19
-    }).addTo(map);
-  </script>
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; OpenStreetMap &copy; CARTO',
+  maxZoom: 19
+}).addTo(map);
+</script>
 </body>
 </html>
