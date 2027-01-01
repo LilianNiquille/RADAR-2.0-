@@ -5,97 +5,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RADAR 2.0</title>
 
-<link
-   rel="stylesheet"
-   href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx___.YzJlOmVkdXZkOmM6bzowZTdhNzVkZWVmMjBmOWMxNWZlMWMyOTAxNzA4ZjViODo3OmQ0OWM6OGE5YzFiYmIyODBhYjQ0MjMxZTUyYmRhNDY3NzgzODQ3ZTc3OGE1MmI1ZDljZDZkYzUwM2MwNWY3NjdmMTQ3NDpwOlQ6VA"
-/>
+<link rel="stylesheet"
+href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx___.YzJlOmVkdXZkOmM6bzoyNTE3ZDg0ODkxMzkyMDcwNmIyMjljNTgwMTlmOGY5MDo3OmJkZGY6YjA0YjNhOWUwNzYyZmQxMWIyZjI2OWQyOWNiYjMxMDgwY2ZkOGY5Nzg5MGQ3NzRiZTY3MDQ1ZDlhZDJjODE5NzpwOlQ6VA">
 
 <style>
-   * {
-     box-sizing: border-box;
-   }
+* {
+box-sizing: border-box;
+}
 
-   body {
-     margin: 0;
-     padding: 0;
-     background: #07111f;
-     color: white;
-     font-family: Arial, sans-serif;
-     overflow: hidden;
-   }
+body {
+margin: 0;
+background: #07111f;
+color: white;
+font-family: Arial, sans-serif;
+}
 
-   header {
-     height: 65px;
-     background: #071a32;
-     border-bottom: 2px solid #168cff;
-     display: flex;
-     align-items: center;
-     justify-content: space-between;
-     padding: 0 18px;
-     position: relative;
-     z-index: 1000;
-   }
+header {
+height: 65px;
+background: #071a32;
+border-bottom: 2px solid #168cff;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 16px;
+}
 
-   .logo {
-     font-size: 22px;
-     font-weight: bold;
-     letter-spacing: 2px;
-     color: #ffffff;
-   }
+.logo {
+font-size: 22px;
+font-weight: bold;
+letter-spacing: 2px;
+}
 
-   .status {
-     font-size: 11px;
-     color: #28e98c;
-     font-weight: bold;
-     letter-spacing: 1px;
-   }
+.status {
+color: #28e98c;
+font-size: 11px;
+font-weight: bold;
+}
 
-   #map {
-     width: 100%;
-     height: calc(100vh - 95px);
-     background: #101c2b;
-   }
+#map {
+width: 100%;
+height: calc(100vh - 95px);
+background: #101c2b;
+}
 
-   footer {
-     height: 30px;
-     background: #071a32;
-     border-top: 1px solid #168cff;
-     display: flex;
-     align-items: center;
-     justify-content: center;
-     font-size: 10px;
-     color: #8ba8c9;
-     letter-spacing: 1px;
-   }
+footer {
+height: 30px;
+background: #071a32;
+border-top: 1px solid #168cff;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 10px;
+color: #8ba8c9;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-   <div class="logo">RADAR 2.0</div>
-   <div class="status">● SYSTEM ONLINE</div>
+<div class="logo">RADAR 2.0</div>
+<div class="status">● SYSTEM ONLINE</div>
 </header>
 
 <div id="map"></div>
 
 <footer>
-   RADAR 2.0 — LIVE FLIGHT TRACKING
+RADAR 2.0 — LIVE FLIGHT TRACKING
 </footer>
 
-<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzowZTdhNzVkZWVmMjBmOWMxNWZlMWMyOTAxNzA4ZjViODo3OjUxMmU6MTVlZGI0NzFlNzA1MjVjMWRiZGE1MTkyMWJmNzJiMzU1MjE4YTE5ODRmZmRhZWUzZTAwMmI3NTQ3ODk3YzhlNzpwOlQ6VA"></script>
+<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzoyNTE3ZDg0ODkxMzkyMDcwNmIyMjljNTgwMTlmOGY5MDo3Ojg4OWI6NWE5MWRjMGM2OTJjNDFhOWRlOWRiOTRmZmQyZTBiNzI0NjUyM2IyZWQ0ODEzZTdiYzA0NjUyY2JjNjRiZjM2NDpwOlQ6VA"></script>
 
 <script>
-   const map = L.map('map').setView([25, 10], 3);
 
-   L.tileLayer(
-     'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-     {
-       attribution: '&copy; OpenStreetMap &copy; CARTO',
-       subdomains: 'abcd',
-       maxZoom: 19
-     }
-   ).addTo(map);
+const map = L.map('map').setView([25, 10], 3);
+
+L.tileLayer(
+'https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzoyNTE3ZDg0ODkxMzkyMDcwNmIyMjljNTgwMTlmOGY5MDo3OmU3YzI6MjVhZTUxMTRhN2RiNjE4ODYxODQ1NTg2MTVhMzI0NDgxODg3Yjc3NzI2ZWZjODk2Nzk2ODE4MWQyNTQ4NjI5YTpwOlQ6VA/{x}/{y}.png',
+{
+   attribution: '&copy; OpenStreetMap contributors',
+   maxZoom: 19
+}
+).addTo(map);
+
 </script>
 
 </body>
