@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RADAR 2.0</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #08111f;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px;
+      background: #101d30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h1 { margin: 0; letter-spacing: 3px; }
+    .status { color: #55e6a5; font-size: 13px; }
+    main { padding: 24px; }
+    .map {
+      height: 65vh;
+      min-height: 350px;
+      border: 1px solid #263c55;
+      border-radius: 14px;
+      background:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px),
+        #101d30;
+      background-size: 40px 40px;
+      display: grid;
+      place-items: center;
+      color: #8ba3bd;
+    }
+    footer {
+      padding: 18px 24px;
+      color: #8ba3bd;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RADAR 2.0</h1>
+    <span class="status">● SYSTEM READY</span>
+  </header>
+  <main>
+    <div class="map">
+      Carte aérienne — Initialisation
+    </div>
+  </main>
+  <footer>RADAR 2.0 · Flight Tracking</footer>
+</body>
+</html>
+
