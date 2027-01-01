@@ -4,56 +4,66 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RADAR 2.0</title>
+
+  <link rel="stylesheet" href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx"d___.YzJlOmVkdXZkOmM6bzo0ZDk3YTdiNzBhNzQ2OTgzYmU2MTI0NTgwNGE1MjliZjo3OjU2YTk6ZjdhMWZkNThlODgyNDhlMGQ5MzllYmRiNmYyOTk4MjUxM2RiNjM3ZWVlNDIyZDU5YzA5YzAyZDRiYTkxY2IzYzpwOlQ6VA>
+
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #08111f;
+      background: #080f1b;
       color: white;
       font-family: Arial, sans-serif;
     }
     header {
-      padding: 22px;
-      background: #101d30;
+      height: 70px;
+      padding: 0 25px;
+      background: #101c2d;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #263b53;
     }
-    h1 { margin: 0; letter-spacing: 3px; }
-    .status { color: #55e6a5; font-size: 13px; }
-    main { padding: 24px; }
-    .map {
-      height: 65vh;
-      min-height: 350px;
-      border: 1px solid #263c55;
-      border-radius: 14px;
-      background:
-        linear-gradient(#ffffff08 1px, transparent 1px),
-        linear-gradient(90deg, #ffffff08 1px, transparent 1px),
-        #101d30;
-      background-size: 40px 40px;
-      display: grid;
-      place-items: center;
-      color: #8ba3bd;
+    h1 { letter-spacing: 3px; font-size: 23px; }
+    .status { color: #51e3a1; font-size: 12px; }
+    #map {
+      height: calc(100vh - 110px);
+      width: 100%;
+      background: #101c2d;
     }
     footer {
-      padding: 18px 24px;
-      color: #8ba3bd;
-      font-size: 13px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      color: #91a6bf;
+      font-size: 12px;
     }
+    .leaflet-container { background: #101c2d; }
   </style>
 </head>
+
 <body>
   <header>
     <h1>RADAR 2.0</h1>
-    <span class="status">● SYSTEM READY</span>
+    <span class="status">● SYSTEM ONLINE</span>
   </header>
-  <main>
-    <div class="map">
-      Carte aérienne — Initialisation
-    </div>
-  </main>
-  <footer>RADAR 2.0 · Flight Tracking</footer>
+
+  <div id="map"></div>
+
+  <footer>
+    RADAR 2.0 — Live Flight Tracking
+  </footer>
+
+  <script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzo0ZDk3YTdiNzBhNzQ2OTgzYmU2MTI0NTgwNGE1MjliZjo3OmZmOGU6NjM5NzgyOWM5MGJiM2NiNDU2NjJkNjRlODZlZDNmYWZhNmYyY2Q2OTM0NDgzYjY0OTU3YTZlOTFkZjg2ZjdhNjpwOlQ6VA"></script>
+
+  <script>
+    const map = L.map('map').setView([25, 10], 3);
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 19
+    }).addTo(map);
+  </script>
 </body>
 </html>
-
