@@ -5,139 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RADAR 2.0</title>
 
-<!-- LEAFLET CSS : CDN JSDELIVR -->
 <link rel="stylesheet"
-href="https://protect.checkpoint.com/v2/r02/___https://cdn.jsdelivr.net/surdqjfkqjy@6.c.9dinxydqjfkqjy.hxx"d___.YzJlOmVkdXZkOmM6bzo0YTcyOGI3YmZjNDk5MmM5YTkxMGZjMGVlZGYxODI2MTo3OmIzNDM6MjU5MjZhYTgxN2Q0NGRjMTgxODE0YjRmN2M2YWQwNThhMzFmNWFjNmZjNDViZmQ4Yzg1N2E3ZDJkOTIzZWQ2MDpwOlQ6VA>
+href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx___.YzJlOmVkdXZkOmM6bzo3ZGU5ODNmYzFlZTBmNTJhMWE1MGE2N2JmYTczMTg2ZTo3OjUzNTM6ZTdiNmU0NTNlY2UzOWEyOTdkMjg0MWJjZjVkNWJmMmM5ZjYzNTVkNmVlZGQwOGEwNjAxNjVmNGEwZWM2NGJmNjpwOlQ6VA">
 
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 html, body {
-margin: 0;
-padding: 0;
-width: 100%;
-height: 100%;
-background: #07111f;
-color: white;
-font-family: Arial, sans-serif;
+margin:0;
+padding:0;
+width:100%;
+height:100%;
+overflow:hidden;
+font-family:Arial,sans-serif;
+background:#dce8ed;
 }
 
 header {
-height: 65px;
-padding: 20px;
-background: #101e30;
-border-bottom: 1px solid #1c3653;
-font-size: 21px;
-font-weight: bold;
-letter-spacing: 2px;
+height:65px;
+background:#071b2b;
+color:white;
+display:flex;
+align-items:center;
+padding:0 20px;
+font-size:25px;
+font-weight:bold;
+letter-spacing:2px;
 }
 
-header span { color: #20aaff; }
+header span { color:#39a9ff; }
 
 #map {
-width: 100%;
-height: calc(100% - 65px);
-background: #dce8ed;
+width:100%;
+height:calc(100% - 65px);
+background:#dce8ed;
 }
 
-.status {
-position: absolute;
-z-index: 1000;
-top: 78px;
-left: 12px;
-background: #101e30;
-border: 1px solid #20aaff;
-padding: 10px 13px;
-border-radius: 8px;
-font-size: 12px;
-}
-
-.status strong { color: #36df91; }
-
-.plane-symbol {
-color: #39c6ff;
-font-size: 27px;
-text-shadow: 0 0 8px #008cff;
-text-align: center;
-width: 32px;
+#status {
+position:absolute;
+top:77px;
+left:12px;
+z-index:1000;
+background:#071b2b;
+color:#4be0a0;
+padding:10px 13px;
+border-radius:7px;
+font-size:11px;
+line-height:1.7;
+pointer-events:none;
 }
 
 #details {
-display: none;
-position: absolute;
-z-index: 2000;
-right: 12px;
-top: 85px;
-width: 310px;
-max-width: calc(100% - 24px);
-background: #101e30;
-border: 1px solid #287db9;
-border-radius: 12px;
-overflow: hidden;
-box-shadow: 0 5px 25px #0009;
+display:none;
+position:absolute;
+z-index:2000;
+bottom:15px;
+left:12px;
+right:12px;
+background:#071b2b;
+color:white;
+padding:17px;
+border-radius:12px;
+box-shadow:0 4px 20px #0005;
 }
 
-#details img {
-width: 100%;
-height: 155px;
-object-fit: cover;
+#details h2 {
+margin:0 0 12px;
+color:#39a9ff;
 }
 
-.info { padding: 15px; }
-
-.info h2 {
-margin: 0 0 8px;
-font-size: 20px;
+#details p {
+margin:7px 0;
+font-size:14px;
 }
-
-.demo {
-color: #ffcb65;
-font-size: 11px;
-font-weight: bold;
-}
-
-.info-grid {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 13px;
-margin-top: 18px;
-}
-
-.info-grid div {
-background: #192d44;
-padding: 9px;
-border-radius: 7px;
-}
-
-.info-grid small {
-display: block;
-color: #91a9c2;
-margin-bottom: 5px;
-}
-
-.info-grid strong { font-size: 14px; }
 
 #close {
-float: right;
-background: #263c55;
-color: white;
-border: 0;
-border-radius: 6px;
-padding: 7px 11px;
-cursor: pointer;
+float:right;
+background:#24465e;
+color:white;
+border:0;
+padding:7px 12px;
+border-radius:6px;
 }
 
-@media(max-width:600px) {
-#details {
-   top: auto;
-   bottom: 15px;
-   left: 12px;
-   right: 12px;
-   width: auto;
-   max-width: none;
+.plane {
+font-size:27px;
+text-shadow:0 1px 4px white;
 }
 
-#details img { height: 115px; }
+#error {
+display:none;
+position:absolute;
+z-index:3000;
+top:50%;
+left:15px;
+right:15px;
+padding:18px;
+background:#071b2b;
+color:white;
+border-radius:10px;
+text-align:center;
 }
 </style>
 </head>
@@ -148,155 +115,162 @@ cursor: pointer;
 
 <div id="map"></div>
 
-<div class="status">
-<strong>● SYSTEM ONLINE</strong><br>
-MODE SIMULATION — <span id="count">6</span> AVIONS
+<div id="status">
+SYSTEM ONLINE<br>
+MODE SIMULATION — 6 AVIONS
 </div>
+
+<div id="error"></div>
 
 <div id="details">
-<img id="photo" src="" alt="Photo illustrative d'un avion">
-
-<div class="info">
-   <button id="close">FERMER ✕</button>
-   <div class="demo">● VOL FICTIF — DEMO</div>
-   <h2 id="callsign">FLIGHT</h2>
-   <p id="airline"></p>
-
-   <div class="info-grid">
-     <div><small>APPAREIL</small><strong id="type"></strong></div>
-     <div><small>IMMATRICULATION</small><strong id="registration"></strong></div>
-     <div><small>ALTITUDE</small><strong id="altitude"></strong></div>
-     <div><small>VITESSE</small><strong id="speed"></strong></div>
-     <div><small>DÉPART</small><strong id="origin"></strong></div>
-     <div><small>DESTINATION</small><strong id="destination"></strong></div>
-     <div><small>CAP</small><strong id="heading"></strong></div>
-     <div><small>STATUT</small><strong>EN VOL</strong></div>
-   </div>
-</div>
+<button id="close" onclick="closeDetails()">FERMER</button>
+<h2 id="flight">VOL</h2>
+<p id="airline"></p>
+<p id="type"></p>
+<p id="registration"></p>
+<p id="altitude"></p>
+<p id="speed"></p>
+<p id="route"></p>
+<p id="heading"></p>
+<p>STATUT : EN VOL</p>
 </div>
 
-<!-- LEAFLET JAVASCRIPT : CDN JSDELIVR -->
-<script src="https://protect.checkpoint.com/v2/r02/___https://cdn.jsdelivr.net/surdqjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzo0YTcyOGI3YmZjNDk5MmM5YTkxMGZjMGVlZGYxODI2MTo3OmRhMDI6NTcyYmIyMjkxZmM4NTBhNmFhMGUwOWMzZjQ3N2MyZGUzYTNmOGI1NGY2NzUyM2MxMjA1MzhjZDE1NjdjNmY0YTpwOlQ6VA"></script>
+<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzo3ZGU5ODNmYzFlZTBmNTJhMWE1MGE2N2JmYTczMTg2ZTo3OjM3MDc6OTRhZTNhNjcxYzkyYTE1NDZmMzk0NGM0NGU3NjY1NmUzNTVmYjFhMzU1ODQ1NTk5YTQzOGU0NGY3NDA1NWMwYjpwOlQ6VA"></script>
 
 <script>
-const map = L.map('map').setView([48, 10], 4);
+function showError(message) {
+const box = document.getElementById("error");
+box.style.display = "block";
+box.textContent = message;
+}
 
-L.tileLayer('https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzo0YTcyOGI3YmZjNDk5MmM5YTkxMGZjMGVlZGYxODI2MTo3OjIwNzc6OTkyZjBjNjE0NWNkMWJlM2QxZWVjYjNkYTBjNGI4NjFiNzliYTIzNDBjMWUzMWJkNzBjZmMyYWNmYmY2NzY4YjpwOlQ6VA/{x}/{y}.png', {
-attribution: '&copy; OpenStreetMap',
-maxZoom: 19
+if (typeof L === "undefined") {
+showError("Impossible de charger la bibliothèque de la carte. Vérifie ta connexion.");
+} else {
+
+const map = L.map("map").setView([47.5, 8.5], 5);
+
+L.tileLayer("https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzo3ZGU5ODNmYzFlZTBmNTJhMWE1MGE2N2JmYTczMTg2ZTo3OmY1NmI6NjZiZTQwNmUwMDFmMTNmMGE5MWZiY2UyNTcxMTgzOTMzYWM0NWMyYmFkMDY5OTQzMmU4ZWQ1MWM4ZmU5MzEzMDpwOlQ6VA/{x}/{y}.png", {
+   maxZoom:19,
+   attribution:"© OpenStreetMap"
 }).addTo(map);
 
-const aircraftPhoto =
-'https://protect.checkpoint.com/v2/r02/___https://images.unsplash.com/umtyt-698*~*9c6b*~*/887-af*~*6f65chh5/?B=c55___.YzJlOmVkdXZkOmM6bzo0YTcyOGI3YmZjNDk5MmM5YTkxMGZjMGVlZGYxODI2MTo3OjBhYzM6YmM3NzNhZmY2NDBlYzRiMTAyOTgwNzFkY2UyYTkyZTdjMWE2OWUwZDJiMDFhNGM1OWFlMDNiZTFkZDlhZGIxZDpwOlQ6VA';
-
-const aircraft = [
-{
-callsign:'SWR2045', airline:'SWISS',
-type:'Airbus A320-214', registration:'HB-RAD',
-altitude:36000, speed:842,
-origin:'Zurich (LSZH)', destination:'Paris (LFPG)',
-start:[47.45,8.56], end:[49.00,2.55], heading:285
-},
-{
-callsign:'UAE128', airline:'Emirates',
-type:'Airbus A380-800', registration:'A6-RAD',
-altitude:39000, speed:910,
-origin:'Dubai (OMDB)', destination:'Londres (EGLL)',
-start:[25.25,55.36], end:[51.47,-0.45], heading:315
-},
-{
-callsign:'AFR721', airline:'Air France',
-type:'Boeing 777-300ER', registration:'F-RADA',
-altitude:35000, speed:890,
-origin:'Paris (LFPG)', destination:'New York (KJFK)',
-start:[49.00,2.55], end:[40.64,-73.78], heading:270
-},
-{
-callsign:'QTR810', airline:'Qatar Airways',
-type:'Boeing 787-9', registration:'A7-RDR',
-altitude:41000, speed:903,
-origin:'Doha (OTHH)', destination:'Francfort (EDDF)',
-start:[25.27,51.61], end:[50.03,8.57], heading:330
-},
-{
-callsign:'BAW402', airline:'British Airways',
-type:'Airbus A350-1000', registration:'G-RDAR',
-altitude:37000, speed:875,
-origin:'Londres (EGLL)', destination:'Rome (LIRF)',
-start:[51.47,-0.45], end:[41.80,12.25], heading:140
-},
-{
-callsign:'DLH550', airline:'Lufthansa',
-type:'Airbus A340-300', registration:'D-RDAR',
-altitude:33000, speed:860,
-origin:'Francfort (EDDF)', destination:'Madrid (LEMD)',
-start:[50.03,8.57], end:[40.49,-3.56], heading:210
-}
+const planes = [
+   {
+     flight:"LX123",
+     airline:"SWISS",
+     type:"Airbus A320",
+     registration:"HB-JDA",
+     altitude:"11 000 m",
+     speed:"830 km/h",
+     route:"Zurich → London",
+     heading:"285°",
+     lat:47.45, lon:8.56, dlat:0.015, dlon:0.025
+   },
+   {
+     flight:"EK88",
+     airline:"Emirates",
+     type:"Airbus A380",
+     registration:"A6-EUA",
+     altitude:"12 000 m",
+     speed:"910 km/h",
+     route:"Zurich → Dubai",
+     heading:"125°",
+     lat:48.2, lon:9.1, dlat:-0.01, dlon:0.02
+   },
+   {
+     flight:"AF736",
+     airline:"Air France",
+     type:"Boeing 777",
+     registration:"F-GZNA",
+     altitude:"10 800 m",
+     speed:"870 km/h",
+     route:"Paris → Rome",
+     heading:"140°",
+     lat:46.8, lon:7.5, dlat:-0.01, dlon:0.025
+   },
+   {
+     flight:"QR94",
+     airline:"Qatar Airways",
+     type:"Boeing 787",
+     registration:"A7-BCF",
+     altitude:"11 500 m",
+     speed:"890 km/h",
+     route:"Geneva → Doha",
+     heading:"110°",
+     lat:46.3, lon:8.0, dlat:0.012, dlon:0.018
+   },
+   {
+     flight:"BA715",
+     airline:"British Airways",
+     type:"Airbus A350",
+     registration:"G-XWBA",
+     altitude:"10 500 m",
+     speed:"850 km/h",
+     route:"London → Athens",
+     heading:"135°",
+     lat:49.0, lon:7.8, dlat:-0.012, dlon:0.02
+   },
+   {
+     flight:"LH450",
+     airline:"Lufthansa",
+     type:"Airbus A340",
+     registration:"D-AIHA",
+     altitude:"11 200 m",
+     speed:"860 km/h",
+     route:"Frankfurt → Madrid",
+     heading:"220°",
+     lat:48.8, lon:10.0, dlat:0.01, dlon:-0.015
+   }
 ];
 
 const markers = [];
 
-function makeIcon(heading) {
-return L.divIcon({
-   className:'',
-   html:`<div class="plane-symbol"
-   style="transform:rotate(${heading}deg)">✈</div>`,
-   iconSize:[32,32],
-   iconAnchor:[16,16]
-});
+function openDetails(p) {
+   document.getElementById("flight").textContent = p.flight;
+   document.getElementById("airline").textContent = "Compagnie : " + p.airline;
+   document.getElementById("type").textContent = "Appareil : " + p.type;
+   document.getElementById("registration").textContent = "Immatriculation : " + p.registration;
+   document.getElementById("altitude").textContent = "Altitude : " + p.altitude;
+   document.getElementById("speed").textContent = "Vitesse : " + p.speed;
+   document.getElementById("route").textContent = "Trajet : " + p.route;
+   document.getElementById("heading").textContent = "Cap : " + p.heading;
+   document.getElementById("details").style.display = "block";
 }
 
-function showDetails(plane) {
-document.getElementById('details').style.display='block';
-document.getElementById('photo').src=aircraftPhoto;
-document.getElementById('callsign').textContent=plane.callsign;
-document.getElementById('airline').textContent=plane.airline;
-document.getElementById('type').textContent=plane.type;
-document.getElementById('registration').textContent=plane.registration;
-document.getElementById('altitude').textContent=plane.altitude+' ft';
-document.getElementById('speed').textContent=plane.speed+' km/h';
-document.getElementById('origin').textContent=plane.origin;
-document.getElementById('destination').textContent=plane.destination;
-document.getElementById('heading').textContent=plane.heading+'°';
+function closeDetails() {
+   document.getElementById("details").style.display = "none";
 }
 
-document.getElementById('close').onclick=()=>{
-document.getElementById('details').style.display='none';
-};
+planes.forEach(p => {
+   const icon = L.divIcon({
+     className:"",
+     html:'<div class="plane">✈️</div>',
+     iconSize:[32,32],
+     iconAnchor:[16,16]
+   });
 
-aircraft.forEach((plane)=>{
-plane.progress=0;
+   const marker = L.marker([p.lat,p.lon], {icon}).addTo(map);
 
-const marker=L.marker(plane.start,{
-   icon:makeIcon(plane.heading)
-}).addTo(map);
+   marker.on("click", () => openDetails(p));
 
-marker.bindTooltip(plane.callsign+' • '+plane.airline);
-
-marker.on('click',()=>{
-   showDetails(plane);
+   markers.push({marker,p});
 });
 
-markers.push(marker);
-});
+setInterval(() => {
+   markers.forEach(({marker,p}) => {
+     p.lat += p.dlat;
+     p.lon += p.dlon;
 
-setInterval(()=>{
-aircraft.forEach((plane,index)=>{
-   plane.progress+=0.00012;
+     if (p.lat > 52 || p.lat < 42) p.dlat *= -1;
+     if (p.lon > 15 || p.lon < 3) p.dlon *= -1;
 
-   if(plane.progress>=1) plane.progress=0;
+     marker.setLatLng([p.lat,p.lon]);
+   });
+}, 2000);
 
-   const lat=plane.start[0]+
-   (plane.end[0]-plane.start[0])*plane.progress;
-
-   const lng=plane.start[1]+
-   (plane.end[1]-plane.start[1])*plane.progress;
-
-   markers[index].setLatLng([lat,lng]);
-});
-},2000);
-
-setTimeout(()=>map.invalidateSize(),500);
+setTimeout(() => map.invalidateSize(), 500);
+}
 </script>
 
 </body>
