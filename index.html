@@ -6,12 +6,10 @@
 <title>RADAR 2.0</title>
 
 <link rel="stylesheet"
-href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx___.YzJlOmVkdXZkOmM6bzoyNTE3ZDg0ODkxMzkyMDcwNmIyMjljNTgwMTlmOGY5MDo3OmJkZGY6YjA0YjNhOWUwNzYyZmQxMWIyZjI2OWQyOWNiYjMxMDgwY2ZkOGY5Nzg5MGQ3NzRiZTY3MDQ1ZDlhZDJjODE5NzpwOlQ6VA">
+href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx___.YzJlOmVkdXZkOmM6bzo3OWY5ZDY2OTk0MzY1ODIxYjMwOTBhNjhjYTkxNTZkNTo3OmIxYWQ6MjU3M2M3ZGJlYmY1MTU0NTIzYTI5M2EwNGViZmE2MjkxMzU1NWQ4OGViZTQ3MDk1OTNlY2MwZmUyMmI2NzFlMDpwOlQ6VA">
 
 <style>
-* {
-box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
 margin: 0;
@@ -48,6 +46,11 @@ height: calc(100vh - 95px);
 background: #101c2b;
 }
 
+.leaflet-tile {
+filter: brightness(0.65) invert(1) contrast(0.85)
+         hue-rotate(180deg) saturate(0.6);
+}
+
 footer {
 height: 30px;
 background: #071a32;
@@ -71,23 +74,22 @@ color: #8ba8c9;
 <div id="map"></div>
 
 <footer>
-RADAR 2.0 — LIVE FLIGHT TRACKING
+RADAR 2.0 — FLIGHT TRACKING SYSTEM
 </footer>
 
-<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzoyNTE3ZDg0ODkxMzkyMDcwNmIyMjljNTgwMTlmOGY5MDo3Ojg4OWI6NWE5MWRjMGM2OTJjNDFhOWRlOWRiOTRmZmQyZTBiNzI0NjUyM2IyZWQ0ODEzZTdiYzA0NjUyY2JjNjRiZjM2NDpwOlQ6VA"></script>
+<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzo3OWY5ZDY2OTk0MzY1ODIxYjMwOTBhNjhjYTkxNTZkNTo3OjNmZWY6NTBkNDAwNzM3NmYxNDQ0NWIxOTY0NGE1ZWRkNGFjNDkzZGQxYTlkN2NiNzg0MDg3MTA1MGM1MDQwZDQ1MTAwYjpwOlQ6VA"></script>
 
 <script>
-
 const map = L.map('map').setView([25, 10], 3);
 
 L.tileLayer(
-'https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzoyNTE3ZDg0ODkxMzkyMDcwNmIyMjljNTgwMTlmOGY5MDo3OmU3YzI6MjVhZTUxMTRhN2RiNjE4ODYxODQ1NTg2MTVhMzI0NDgxODg3Yjc3NzI2ZWZjODk2Nzk2ODE4MWQyNTQ4NjI5YTpwOlQ6VA/{x}/{y}.png',
+'https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzo3OWY5ZDY2OTk0MzY1ODIxYjMwOTBhNjhjYTkxNTZkNTo3OjdhNGI6OTY5MWMyOWY2OWFlYTVjZGJhZGZjNzU0ODc4MjI3ODQ0NGZkMzZkZjhkNmQ3ZGY1NGI1NWJmMWFlZTBkMWQ1ZTpwOlQ6VA/{x}/{y}.png',
 {
    attribution: '&copy; OpenStreetMap contributors',
-   maxZoom: 19
+   maxZoom: 19,
+   tileSize: 256
 }
 ).addTo(map);
-
 </script>
 
 </body>
