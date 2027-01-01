@@ -5,14 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RADAR 2.0</title>
 
-<link rel="stylesheet"
-href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx___.YzJlOmVkdXZkOmM6bzo3OWY5ZDY2OTk0MzY1ODIxYjMwOTBhNjhjYTkxNTZkNTo3OmIxYWQ6MjU3M2M3ZGJlYmY1MTU0NTIzYTI5M2EwNGViZmE2MjkxMzU1NWQ4OGViZTQ3MDk1OTNlY2MwZmUyMmI2NzFlMDpwOlQ6VA">
+<link
+rel="stylesheet"
+href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx___.YzJlOmVkdXZkOmM6bzoxNDUxZGVjYTRmMGY3ZmJhYTBjOTc2NDQ2ZDg4MGYxMzo3OjlkYTY6N2Q5ZjU5YTFhNmFjNjcyMzBkMTg3ZGY1OWY0MGM0ZGY3NzQ0YjE5ZTRlZDhjOWI4ZTNjZGM1MmJjODgxMTU1MjpwOlQ6VA"
+/>
 
 <style>
-* { box-sizing: border-box; }
+* {
+box-sizing: border-box;
+}
 
-body {
+html, body {
 margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
 background: #07111f;
 color: white;
 font-family: Arial, sans-serif;
@@ -42,13 +49,14 @@ font-weight: bold;
 
 #map {
 width: 100%;
-height: calc(100vh - 95px);
+height: calc(100% - 95px);
 background: #101c2b;
 }
 
 .leaflet-tile {
-filter: brightness(0.65) invert(1) contrast(0.85)
-         hue-rotate(180deg) saturate(0.6);
+filter: brightness(0.65) invert(1)
+         contrast(0.85) hue-rotate(180deg)
+         saturate(0.6);
 }
 
 footer {
@@ -77,19 +85,30 @@ color: #8ba8c9;
 RADAR 2.0 — FLIGHT TRACKING SYSTEM
 </footer>
 
-<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzo3OWY5ZDY2OTk0MzY1ODIxYjMwOTBhNjhjYTkxNTZkNTo3OjNmZWY6NTBkNDAwNzM3NmYxNDQ0NWIxOTY0NGE1ZWRkNGFjNDkzZGQxYTlkN2NiNzg0MDg3MTA1MGM1MDQwZDQ1MTAwYjpwOlQ6VA"></script>
+<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzoxNDUxZGVjYTRmMGY3ZmJhYTBjOTc2NDQ2ZDg4MGYxMzo3OjczYzk6NDgxNTA3YzFjZTJiYmM5MTRiOGUyZmNmMTVkMDhjOWY1MmM5YzhlMjZjZmMxNzZjOWE5ZmZlZGQ4YzYwYzkzZTpwOlQ6VA"></script>
 
 <script>
+
+// Création de la carte
 const map = L.map('map').setView([25, 10], 3);
 
-L.tileLayer(
-'https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzo3OWY5ZDY2OTk0MzY1ODIxYjMwOTBhNjhjYTkxNTZkNTo3OjdhNGI6OTY5MWMyOWY2OWFlYTVjZGJhZGZjNzU0ODc4MjI3ODQ0NGZkMzZkZjhkNmQ3ZGY1NGI1NWJmMWFlZTBkMWQ1ZTpwOlQ6VA/{x}/{y}.png',
+// Configuration du chargement des tuiles
+const tileLayer = L.tileLayer(
+'https://protect.checkpoint.com/v2/r02/___https://tile.openstreetmap.org/{E}___.YzJlOmVkdXZkOmM6bzoxNDUxZGVjYTRmMGY3ZmJhYTBjOTc2NDQ2ZDg4MGYxMzo3OjE0Njc6YjZmMTZhNWU0ODkxM2ZmYWY4MGZhZjAyNmNiMTQ4Y2QwMzE3MTg0MzA3MWU2ZGU5YzMyNGYxYmFiNGY1NmEwNjpwOlQ6VA/{x}/{y}.png',
 {
    attribution: '&copy; OpenStreetMap contributors',
    maxZoom: 19,
-   tileSize: 256
+   referrerPolicy: 'strict-origin-when-cross-origin'
 }
-).addTo(map);
+);
+
+tileLayer.addTo(map);
+
+// Actualisation de la taille de la carte
+setTimeout(() => {
+map.invalidateSize();
+}, 500);
+
 </script>
 
 </body>
